@@ -1,0 +1,14 @@
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: ACRAccessToken
+metadata:
+  name: acr-token-generator
+  namespace: acr-wif-lab
+spec:
+  tenantId: "00000000-0000-0000-0000-000000000000"
+  registry: acrargocd0000000000000.azurecr.io
+  auth:
+    workloadIdentity:
+      serviceAccountRef:
+        name: sa-acr-pull
+        audiences:
+          - api://AzureADTokenExchange

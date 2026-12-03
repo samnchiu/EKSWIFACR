@@ -1,0 +1,48 @@
+
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: eks-azure-wif-lab
+  region: us-east-1
+  version: "1.37"
+  tags:
+    environment: lab
+    purpose: azure-wif
+    managed-by: eksctl
+
+upgradePolicy:
+  supportType: STANDARD
+
+autoModeConfig:
+  enabled: false
+
+iam:
+  withOIDC: false
+
+vpc:
+  cidr: 192.168.0.0/16
+  nat:
+    gateway: Disable
+  clusterEndpoints:
+    publicAccess: true
+    privateAccess: true
+
+managedNodeGroups:
+  - name: lab-node
+    instanceType: t3.medium
+    amiFamily: AmazonLinux2023
+    desiredCapacity: 1
+    minSize: 1
+    maxSize: 1
+    volumeSize: 20
+    volumeType: gp3
+    privateNetworking: false
+    disableIMDSv1: true
+    disablePodIMDS: true
+    ssh:
+      allow: false
+
+cloudWatch:
+  clusterLogging:
+    enableTypes: []

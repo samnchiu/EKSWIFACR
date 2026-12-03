@@ -1,0 +1,23 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-api
+  namespace: acr-wif-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-api
+  template:
+    metadata:
+      labels:
+        app: hello-api
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: acr-pull-secret
+      containers:
+        - name: hello-api
+          image: acrargocd0000000000000.azurecr.io/hello-api:474b18ca
+          imagePullPolicy: Always
